@@ -1,1 +1,26 @@
-<p>wishlist-page works!</p>
+<div class="wishlist-container">
+
+  <h2>❤️ My Wishlist</h2>
+
+  <!-- Empty State -->
+  <p *ngIf="wishlist.length === 0">
+    No vehicles in wishlist 😢
+  </p>
+
+  <!-- Wishlist Items -->
+  <div class="wishlist-grid" *ngIf="wishlist.length > 0">
+
+    <div *ngFor="let v of wishlist" class="wishlist-item">
+
+      <app-card [item]="v"></app-card>
+
+      <!-- Remove Button -->
+      <button class="remove-btn" (click)="remove(v)">
+        Remove ❌
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

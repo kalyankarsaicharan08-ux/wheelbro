@@ -1,1 +1,54 @@
-<p>card works!</p>
+<div class="card">
+  <div class="card-media">
+    <img class="item-img" [src]="getItemImage()" [alt]="item.name" />
+    <div class="card-overlay">
+      <button *ngIf="showWishlist" class="wishlist-btn" (click)="toggleWishlist()" aria-label="Toggle wishlist">
+        <span *ngIf="isInWishlist()">❤️</span>
+        <span *ngIf="!isInWishlist()">🤍</span>
+      </button>
+      <div class="rating" *ngIf="item.rating">
+        ★ {{ item.rating }}
+      </div>
+      <div *ngIf="item.discount" class="discount-badge">
+        {{ item.discount }}% OFF
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="brand-row">
+      <span class="brand-name">{{ item.brand }}</span>
+      <span class="item-type">{{ item.type | titlecase }}</span>
+    </div>
+
+    <h3 class="item-title">{{ item.name }}</h3>
+    <p class="item-specs">{{ getItemSpecs() }}</p>
+
+    <div class="price-row">
+      <span class="price">₹{{ item.price | number }}</span>
+      <span *ngIf="item.originalPrice && item.originalPrice > item.price" class="original-price">
+        ₹{{ item.originalPrice | number }}
+      </span>
+    </div>
+
+    <!-- Quantity Controls for Gear -->
+    <div *ngIf="showCart && item.category" class="quantity-controls">
+      <button class="qty-btn" (click)="decreaseQuantity()" [disabled]="quantity <= 1">-</button>
+      <span class="quantity">{{ quantity }}</span>
+      <button class="qty-btn" (click)="increaseQuantity()">+</button>
+    </div>
+
+    <div class="actions-row">
+      <button
+        *ngIf="showCart"
+        class="btn btn-primary"
+        (click)="addToCart()"
+        [disabled]="item.type === 'bike' || item.type === 'car'"
+      >
+        <span *ngIf="item.type === 'bike' || item.type === 'car'">Not Available</span>
+        <span *ngIf="item.type !== 'bike' && item.type !== 'car'">Add to Cart</span>
+      </button>
+      <span *ngIf="showCompare" class="compare-chip">Compare</span>
+    </div>
+  </div>
+</div>

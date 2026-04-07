@@ -1,0 +1,35 @@
+<div class="profile-page">
+  <section class="profile-hero">
+    <div>
+      <p class="eyebrow">User profile</p>
+      <h1>Welcome back, {{ currentUser?.username }}</h1>
+      <p class="lead">Manage your account, wishlist, compare list, and saved gears from one place.</p>
+    </div>
+    <button class="btn btn-logout" (click)="logout()">Logout</button>
+  </section>
+
+  <section class="summary-grid">
+    <article class="summary-card">
+      <h3>Profile</h3>
+      <p><strong>Email:</strong> {{ currentUser?.email }}</p>
+      <p><strong>User ID:</strong> {{ currentUser?.id }}</p>
+    </article>
+    <article class="summary-card">
+      <h3>Saved lists</h3>
+      <p><strong>Wishlist</strong> {{ wishlistCount }}</p>
+      <p><strong>Compare</strong> {{ compareCount }}</p>
+      <p><strong>Cart</strong> {{ cartCount }}</p>
+    </article>
+  </section>
+
+  <section class="quick-actions">
+    <h2>Quick access</h2>
+    <div class="action-grid">
+      <a routerLink="/vehicles" class="action-card">Browse Vehicles</a>
+      <a routerLink="/gear" class="action-card">Browse Gear</a>
+      <a routerLink="/wishlist" class="action-card">View Wishlist</a>
+      <a routerLink="/compare" class="action-card">Open Compare</a>
+      <a routerLink="/cart" class="action-card">Go to Cart</a>
+    </div>
+  </section>
+</div>

@@ -1,1 +1,81 @@
-<p>gear-list works!</p>
+<div class="gear-list-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>Riding Gear & Accessories</h1>
+    <p>Premium gear for every rider</p>
+  </div>
+
+  <!-- Search and Sort Bar -->
+  <div class="search-sort-bar">
+    <div class="search-container">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        placeholder="Search gear..."
+        class="search-input"
+      />
+      <button class="filter-toggle" (click)="toggleFilters()">
+        <span *ngIf="!showFilters">Show Filters</span>
+        <span *ngIf="showFilters">Hide Filters</span>
+      </button>
+    </div>
+
+    <div class="sort-container">
+      <label>Sort by:</label>
+      <select [(ngModel)]="sortBy" (change)="onSortChange()" class="sort-select">
+        <option value="name">Name</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Rating</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Filters Panel -->
+  <div class="filters-panel" [class.show]="showFilters">
+    <div class="filter-group">
+      <label>Category:</label>
+      <select [(ngModel)]="selectedCategory" (change)="onCategoryChange()" class="filter-select">
+        <option *ngFor="let category of categories" [value]="category">
+          {{ category === 'all' ? 'All Categories' : category }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Type:</label>
+      <select [(ngModel)]="selectedType" (change)="onTypeChange()" class="filter-select">
+        <option *ngFor="let type of types" [value]="type">
+          {{ type === 'all' ? 'All Types' : type }}
+        </option>
+      </select>
+    </div>
+
+    <button class="clear-filters" (click)="clearFilters()">Clear All</button>
+  </div>
+
+  <!-- Results Count -->
+  <div class="results-count">
+    <span>{{ filteredGears.length }} item{{ filteredGears.length !== 1 ? 's' : '' }} found</span>
+  </div>
+
+  <!-- Gear Grid -->
+  <div class="gear-grid">
+    <app-card
+      *ngFor="let gear of filteredGears"
+      [item]="gear"
+      [showCart]="true"
+      [showCompare]="false"
+      [showWishlist]="true"
+      class="gear-card"
+    ></app-card>
+  </div>
+
+  <!-- No Results -->
+  <div *ngIf="filteredGears.length === 0" class="no-results">
+    <h3>No gear found</h3>
+    <p>Try adjusting your filters or search terms.</p>
+    <button class="clear-filters" (click)="clearFilters()">Clear Filters</button>
+  </div>
+</div>

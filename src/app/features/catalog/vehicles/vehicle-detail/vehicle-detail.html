@@ -1,1 +1,192 @@
-<p>vehicle-detail works!</p>
+<div *ngIf="vehicle" class="vehicle-detail">
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a routerLink="/vehicles">Vehicles</a> >
+    <span>{{ vehicle.brand }} {{ vehicle.name }}</span>
+  </nav>
+
+  <div class="detail-content">
+    <!-- Image Gallery -->
+    <div class="gallery-section">
+      <div class="main-image">
+        <img [src]="selectedImage" [alt]="vehicle.name" class="main-img" />
+        <button *ngIf="vehicle.wishlist" class="wishlist-btn" (click)="toggleWishlist()">
+          ❤️
+        </button>
+      </div>
+      <div class="thumbnail-gallery">
+        <img
+          *ngFor="let img of vehicle.images; let i = index"
+          [src]="img"
+          [alt]="'View ' + (i + 1)"
+          class="thumbnail"
+          [class.active]="selectedImage === img"
+          (click)="selectImage(img)"
+        />
+      </div>
+    </div>
+
+    <!-- Vehicle Info -->
+    <div class="info-section">
+      <h1>{{ vehicle.brand }} {{ vehicle.name }}</h1>
+      <div class="price-section">
+        <span class="price">₹{{ vehicle.price.toLocaleString() }}</span>
+        <span class="emi">EMI from ₹{{ (vehicle.price / 60).toFixed(0) }}/month</span>
+      </div>
+
+      <!-- Key Specs -->
+      <div class="key-specs">
+        <div class="spec-item">
+          <span class="spec-label">Engine</span>
+          <span class="spec-value">{{ vehicle.specs.engine }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Power</span>
+          <span class="spec-value">{{ vehicle.specs.power }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Mileage</span>
+          <span class="spec-value">{{ vehicle.specs.mileage }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Fuel Type</span>
+          <span class="spec-value">{{ vehicle.specs.fuelType }}</span>
+        </div>
+      </div>
+
+      <!-- Color Options -->
+      <div class="color-section">
+        <h3>Available Colors</h3>
+        <div class="color-options">
+          <div
+            *ngFor="let color of vehicle.colors"
+            class="color-option"
+            [style.background-color]="color.hex"
+            [class.selected]="selectedColor === color"
+            (click)="selectColor(color)"
+            [title]="color.name"
+          ></div>
+        </div>
+        <p class="selected-color">{{ selectedColor?.name }}</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn-primary" (click)="addToCompare()">
+          <span *ngIf="!isInCompare">Add to Compare</span>
+          <span *ngIf="isInCompare">Remove from Compare</span>
+        </button>
+        <button class="btn-secondary" (click)="shareVehicle()">
+          Share
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Specifications -->
+  <div class="specs-section">
+    <h2>Specifications</h2>
+    <div class="specs-grid">
+      <div class="spec-group">
+        <h3>Engine & Performance</h3>
+        <div class="spec-row">
+          <span class="spec-label">Engine Type</span>
+          <span class="spec-value">{{ vehicle.specs.engine }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Displacement</span>
+          <span class="spec-value">{{ vehicle.specs.displacement }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Max Power</span>
+          <span class="spec-value">{{ vehicle.specs.power }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Max Torque</span>
+          <span class="spec-value">{{ vehicle.specs.torque }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Mileage</span>
+          <span class="spec-value">{{ vehicle.specs.mileage }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Top Speed</span>
+          <span class="spec-value">{{ vehicle.specs.topSpeed }}</span>
+        </div>
+      </div>
+
+      <div class="spec-group">
+        <h3>Dimensions & Weight</h3>
+        <div class="spec-row">
+          <span class="spec-label">Length</span>
+          <span class="spec-value">{{ vehicle.specs.length }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Width</span>
+          <span class="spec-value">{{ vehicle.specs.width }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Height</span>
+          <span class="spec-value">{{ vehicle.specs.height }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Wheelbase</span>
+          <span class="spec-value">{{ vehicle.specs.wheelbase }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Kerb Weight</span>
+          <span class="spec-value">{{ vehicle.specs.weight }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Fuel Tank</span>
+          <span class="spec-value">{{ vehicle.specs.fuelTank }}</span>
+        </div>
+      </div>
+
+      <div class="spec-group">
+        <h3>Features & Safety</h3>
+        <div class="spec-row">
+          <span class="spec-label">ABS</span>
+          <span class="spec-value">{{ vehicle.specs.abs ? 'Yes' : 'No' }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Braking System</span>
+          <span class="spec-value">{{ vehicle.specs.brakingSystem }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Tyre Type</span>
+          <span class="spec-value">{{ vehicle.specs.tyreType }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Warranty</span>
+          <span class="spec-value">{{ vehicle.specs.warranty }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-section">
+    <h2>Key Features</h2>
+    <div class="features-grid">
+      <div *ngFor="let feature of vehicle.features" class="feature-item">
+        <div class="feature-icon">✓</div>
+        <span>{{ feature }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Similar Vehicles -->
+  <div class="similar-section">
+    <h2>Similar Vehicles</h2>
+    <div class="similar-grid">
+      <app-card
+        *ngFor="let similar of similarVehicles"
+        [item]="similar"
+        [showCart]="false"
+        [showCompare]="true"
+        class="similar-card"
+      ></app-card>
+    </div>
+  </div>
+</div>

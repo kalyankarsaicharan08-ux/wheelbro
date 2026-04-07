@@ -1,9 +1,31 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { WishlistService } from '../../../core/services/wishlist';
+import { Card } from '../../../shared/components/card/card';
 
 @Component({
   selector: 'app-wishlist-page',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, Card],
   templateUrl: './wishlist-page.html',
-  styleUrl: './wishlist-page.css',
+  styleUrls: ['./wishlist-page.css']
 })
-export class WishlistPage {}
+export class WishlistPage implements OnInit {
+
+  wishlist: any[] = [];
+
+  constructor(private wishlistService: WishlistService) {}
+
+  ngOnInit() {
+    this.loadWishlist();
+  }
+
+  loadWishlist() {
+    this.wishlist = this.wishlistService.getWishlist();
+  }
+
+  remove(vehicle: any) {
+    this.wishlistService.remove(vehicle);
+    this.loadWishlist(); // refresh UI
+  }
+}

@@ -1,1 +1,100 @@
-<p>vehicle-list works!</p>
+<div class="vehicle-list-page">
+  <div class="page-grid">
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-title">
+          <h3>Filter vehicles</h3>
+        </div>
+        <div class="panel-body">
+          <label>Vehicle type</label>
+          <div class="category-toggle">
+            <button type="button" [class.active]="selectedType === 'All'" (click)="selectedType = 'All'; applyFilters()">All</button>
+            <button type="button" [class.active]="selectedType === 'bike'" (click)="selectedType = 'bike'; applyFilters()">Bike</button>
+            <button type="button" [class.active]="selectedType === 'car'" (click)="selectedType = 'car'; applyFilters()">Car</button>
+          </div>
+
+          <label>Search</label>
+          <input type="search" placeholder="Search vehicles" [(ngModel)]="searchText" (input)="applyFilters()" />
+
+          <label>Brand</label>
+          <select [(ngModel)]="selectedBrand" (change)="applyFilters()">
+            <option *ngFor="let brand of brandOptions" [value]="brand">{{ brand }}</option>
+          </select>
+
+          <div class="range-row">
+            <div>
+              <label>Min price</label>
+              <input type="number" [(ngModel)]="minPrice" (input)="applyFilters()" />
+            </div>
+            <div>
+              <label>Max price</label>
+              <input type="number" [(ngModel)]="maxPrice" (input)="applyFilters()" />
+            </div>
+          </div>
+
+          <div *ngIf="selectedType === 'bike'" class="sub-panel">
+            <label>Engine displacement</label>
+            <select [(ngModel)]="selectedEngine" (change)="applyFilters()">
+              <option *ngFor="let engine of engineOptions" [value]="engine">{{ engine }}</option>
+            </select>
+
+            <label>Mileage</label>
+            <select [(ngModel)]="selectedMileage" (change)="applyFilters()">
+              <option *ngFor="let mileage of mileageOptions" [value]="mileage">{{ mileage }}</option>
+            </select>
+          </div>
+
+          <div *ngIf="selectedType === 'car'" class="sub-panel">
+            <label>Fuel type</label>
+            <select [(ngModel)]="selectedFuel" (change)="applyFilters()">
+              <option *ngFor="let fuel of fuelOptions" [value]="fuel">{{ fuel }}</option>
+            </select>
+
+            <label>Transmission</label>
+            <select [(ngModel)]="selectedTransmission" (change)="applyFilters()">
+              <option *ngFor="let transmission of transmissionOptions" [value]="transmission">{{ transmission }}</option>
+            </select>
+
+            <label>Seating</label>
+            <select [(ngModel)]="selectedSeating" (change)="applyFilters()">
+              <option *ngFor="let seat of seatingOptions" [value]="seat">{{ seat }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="filter-header">
+        <div>
+          <p class="results-count">{{ filteredVehicles.length }} vehicles found</p>
+          <p class="subtext">The Add to Cart action is disabled for vehicles. Use wishlist and compare for smart selection.</p>
+        </div>
+
+        <div class="sort-row">
+          <label>Sort by</label>
+          <select [(ngModel)]="sortOption" (change)="applyFilters()">
+            <option value="">Recommended</option>
+            <option value="low-high">Price: low to high</option>
+            <option value="high-low">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="vehicle-list-grid">
+        <article class="vehicle-card" *ngFor="let vehicle of filteredVehicles">
+          <label class="compare-checkbox">
+            <input type="checkbox" [checked]="isSelected(vehicle)" (change)="toggleCompare(vehicle)" />
+            Compare
+          </label>
+          <app-card [item]="vehicle" [showAddToCart]="false" [showQuantityControls]="false"></app-card>
+        </article>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredVehicles.length === 0">
+        <h3>No matches found</h3>
+        <p>Try broadening your filters or selecting a different vehicle type.</p>
+      </div>
+    </main>
+  </div>
+</div>
